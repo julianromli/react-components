@@ -1,0 +1,158 @@
+@font-face {
+  font-family: "Geist";
+  src: url("/fonts/Geist-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist";
+  src: url("/fonts/Geist-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist";
+  src: url("/fonts/Geist-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: local("Geist Mono");
+  font-display: swap;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  color: #111;
+  background: #c9cacc;
+  -webkit-font-smoothing: antialiased;
+}
+
+.demo {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 48px 24px;
+}
+
+.demo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 700px));
+  gap: 110px;
+  width: 100%;
+  justify-content: center;
+}
+
+.demo-col {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+}
+
+.demo-caption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 62px 0 0;
+  font-size: 30px;
+  font-weight: 500;
+  color: #1a1a1a;
+}
+
+.demo-badge {
+  display: inline-flex;
+  color: #8c8d90;
+}
+
+.demo-badge svg {
+  width: 36px;
+  height: 36px;
+}
+
+.demo-badge-ok {
+  color: #0c0c0c;
+}
+
+.demo-code {
+  margin: 44px 0 0;
+  padding: 44px 32px 40px;
+  border-radius: 26px;
+  background: #fafafa;
+  font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-style: italic;
+  font-size: 25px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #1a1a1a;
+}
+
+.c-comment {
+  color: #8a8a8a;
+}
+.c-kw {
+  color: #2f6fd6;
+}
+.c-num {
+  color: #b07a2a;
+}
+
+.demo-toggle {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 10px;
+  background: rgb(255 255 255 / 0.7);
+  z-index: 1;
+}
+
+.demo-toggle button {
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  padding: 8px 12px;
+  min-height: 36px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.demo-toggle button[aria-pressed="true"] {
+  background: #111;
+  color: #fff;
+}
+
+.demo-narrow {
+  width: 320px;
+  max-width: 100%;
+  justify-self: center;
+}
+
+@media (max-width: 1560px) {
+  .demo-grid {
+    gap: 48px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .demo-grid {
+    grid-template-columns: minmax(0, 700px);
+  }
+}

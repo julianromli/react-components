@@ -1,0 +1,315 @@
+/*
+ * SwipeToConfirm styles. Every visual value is a --stc-* custom property,
+ * so the component can be themed from any parent without touching this file.
+ */
+.stc {
+  --stc-track-height: 106px;
+  --stc-inset: 7px;
+  --stc-thumb-radius: 26px;
+  --stc-track-radius: 28px;
+  --stc-dot-size: 16px;
+  --stc-track-bg: #e8e8e8;
+  --stc-track-bg-completed: #dddddd;
+  --stc-thumb-bg: #0c0c0c;
+  --stc-thumb-fg: #ffffff;
+  --stc-dot-bg: #111111;
+  --stc-label-color: #4a4a4a;
+  --stc-completed-color: #090909;
+  --stc-reset-color: #1b1b1b;
+  --stc-focus-ring: #0c0c0c;
+  --stc-label-size: 29px;
+  --stc-completed-size: 28px;
+  --stc-reset-size: 27px;
+  --stc-reset-gap: 30px;
+  --stc-font: inherit;
+  --stc-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+  position: relative;
+  width: 100%;
+  font-family: var(--stc-font);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.stc-track {
+  position: relative;
+  height: var(--stc-track-height);
+  border-radius: var(--stc-track-radius);
+  background-color: var(--stc-track-bg);
+  transition: background-color 240ms var(--stc-ease-out);
+  /* Horizontal drags belong to the thumb; vertical swipes still scroll the page. */
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  isolation: isolate;
+}
+
+.stc[data-state="completed"] .stc-track {
+  background-color: var(--stc-track-bg-completed);
+}
+
+.stc-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.stc-goo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.stc-thumb-shape {
+  position: absolute;
+  top: var(--stc-inset);
+  left: var(--stc-inset);
+  width: calc(var(--stc-track-height) - var(--stc-inset) * 2);
+  height: calc(var(--stc-track-height) - var(--stc-inset) * 2);
+  border-radius: var(--stc-thumb-radius);
+  background: var(--stc-thumb-bg);
+  will-change: transform;
+}
+
+.stc-dot {
+  position: absolute;
+  top: calc(50% - var(--stc-dot-size) / 2);
+  right: calc(var(--stc-inset) + (var(--stc-track-height) - var(--stc-inset) * 2) / 2 - var(--stc-dot-size) / 2);
+  width: var(--stc-dot-size);
+  height: var(--stc-dot-size);
+  border-radius: 50%;
+  background: var(--stc-dot-bg);
+}
+
+.stc-label,
+.stc-completed-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 calc(var(--stc-track-height) + 8px);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.stc-label > *,
+.stc-label {
+  text-overflow: ellipsis;
+}
+
+.stc-label {
+  display: block;
+  line-height: var(--stc-track-height);
+  color: var(--stc-label-color);
+  font-size: var(--stc-label-size);
+  font-weight: 400;
+  letter-spacing: -0.005em;
+  transition: opacity 160ms var(--stc-ease-out);
+}
+
+.stc[data-state="completed"] .stc-label {
+  opacity: 0 !important;
+}
+
+.stc-completed-label {
+  color: var(--stc-completed-color);
+  font-size: var(--stc-completed-size);
+  font-weight: 500;
+  opacity: 0;
+  transition: opacity 180ms var(--stc-ease-out);
+  transition-delay: 0ms;
+}
+
+.stc[data-state="completed"] .stc-completed-label {
+  opacity: 1;
+  transition-delay: 260ms;
+  transition-duration: 240ms;
+}
+
+.stc-thumb {
+  position: absolute;
+  top: var(--stc-inset);
+  left: var(--stc-inset);
+  width: calc(var(--stc-track-height) - var(--stc-inset) * 2);
+  height: calc(var(--stc-track-height) - var(--stc-inset) * 2);
+  display: grid;
+  place-items: center;
+  border-radius: var(--stc-thumb-radius);
+  color: var(--stc-thumb-fg);
+  cursor: grab;
+  outline: none;
+  will-change: transform;
+  touch-action: pan-y;
+}
+
+.stc-thumb:active {
+  cursor: grabbing;
+}
+
+.stc-thumb:focus-visible {
+  outline: 3px solid var(--stc-focus-ring);
+  outline-offset: 3px;
+}
+
+.stc[data-state="completed"] .stc-thumb {
+  cursor: default;
+}
+
+.stc-icon {
+  width: 53%;
+  height: 53%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.stc-reset-row {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--stc-reset-gap);
+  min-height: 44px;
+  align-items: center;
+}
+
+.stc-reset {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 8px 12px;
+  min-height: 44px;
+  font: inherit;
+  font-size: var(--stc-reset-size);
+  font-weight: 500;
+  color: var(--stc-reset-color);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+  cursor: pointer;
+  border-radius: 8px;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 160ms var(--stc-ease-out),
+    visibility 0s linear 160ms;
+  touch-action: manipulation;
+}
+
+.stc[data-state="completed"] .stc-reset {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 220ms var(--stc-ease-out) 80ms,
+    visibility 0s;
+}
+
+.stc-reset:focus-visible {
+  outline: 3px solid var(--stc-focus-ring);
+  outline-offset: 2px;
+}
+
+.stc[data-disabled] {
+  opacity: 0.5;
+}
+
+.stc[data-disabled] .stc-thumb {
+  cursor: not-allowed;
+}
+
+.stc-sr-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stc-track,
+  .stc-label,
+  .stc-completed-label,
+  .stc-reset {
+    transition-duration: 150ms;
+    transition-delay: 0ms;
+  }
+}
+
+/* PaymentSwipeCard: the ticket card from the reference video. */
+.psc {
+  --psc-bg: #fafafa;
+  --psc-radius: 26px;
+  --psc-padding-x: 46px;
+  --psc-padding-top: 50px;
+  --psc-padding-bottom: 16px;
+  --psc-title-color: #090909;
+  --psc-subtitle-color: #6f6f6f;
+  --psc-price-color: #090909;
+  --psc-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 12px 32px -16px rgb(0 0 0 / 0.12);
+  --psc-font: inherit;
+
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 700px;
+  padding: var(--psc-padding-top) var(--psc-padding-x) var(--psc-padding-bottom);
+  border-radius: var(--psc-radius);
+  background: var(--psc-bg);
+  box-shadow: var(--psc-shadow);
+  font-family: var(--psc-font);
+  color: var(--psc-title-color);
+}
+
+.psc *,
+.psc *::before,
+.psc *::after {
+  box-sizing: border-box;
+}
+
+.psc-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 34px;
+}
+
+.psc-heading {
+  min-width: 0;
+}
+
+.psc-title {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--psc-title-color);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.psc-subtitle {
+  margin: 8px 0 0;
+  font-size: 23px;
+  line-height: 1.3;
+  color: var(--psc-subtitle-color);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.psc-price {
+  margin: 0;
+  flex: none;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--psc-price-color);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
